@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classmates friends </title>
+  <style>
+    :root {
+      --green: #176b3a;
+      --green-dark: #124d2c;
+      --green-soft: #e7f2e9;
+      --page: #f3f7f3;
+      --ink: #24352a;
+      --muted: #748078;
+      --line: #e5ebe6;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 38px 20px;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container { max-width: 1050px; margin: 0 auto; }
+
+    .hero {
+      padding: 30px 32px;
+      border-radius: 16px;
+      color: var(--white);
+      background: linear-gradient(120deg, var(--green-dark), var(--green));
+      box-shadow: 0 12px 28px rgba(18, 77, 44, .14);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d3ead9;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); }
+    .hero p:last-child { margin: 9px 0 0; color: #e0efe3; }
+
+    .summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 22px 0 14px;
+    }
+
+    .summary h2 { margin: 0; font-size: 19px; }
+    .student-count { color: var(--muted); font-size: 14px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+    }
+
+    .search:focus, input:focus, select:focus {
+      border-color: #69a87e;
+      box-shadow: 0 0 0 3px rgba(23, 107, 58, .1);
+    }
+
+    button {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--green);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--green-dark); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(33, 60, 42, .05);
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td { padding: 15px 18px; border-bottom: 1px solid var(--line); }
+
+    th {
+      color: #526459;
+      background: #f7faf7;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfdfb; }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .delete-button {
+      min-height: 30px;
+      padding: 0 10px;
+      color: #9c423b;
+      background: #fff1ef;
+      font-size: 12px;
+    }
+
+    .delete-button:hover { background: #ffe3df; }
+
+    .empty {
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    dialog {
+      width: min(440px, calc(100vw - 32px));
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+    }
+
+    dialog::backdrop { background: rgba(15, 30, 20, .45); }
+
+    .form-card { padding: 24px; }
+    .form-card h2 { margin: 0 0 18px; }
+    .form-grid { display: grid; gap: 13px; }
+    label { display: grid; gap: 6px; color: #526459; font-size: 13px; font-weight: 700; }
+
+    input, select {
+      width: 100%;
+      height: 42px;
+      padding: 0 11px;
+      border: 1px solid #dfe7e0;
+      border-radius: 8px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      outline: none;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .cancel-button { color: var(--ink); background: #edf1ed; }
+    .cancel-button:hover { background: #e3e9e3; }
+
+    footer {
+      padding: 16px 4px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 20px 12px; }
+      .hero { padding: 24px 20px; }
+      .summary { align-items: flex-start; flex-direction: column; gap: 5px; }
+      th, td { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Grade 12 · Cooper</p>
+      <h1>Classmates</h1>
+      <p>A simple directory for your class.</p>
+    </header>
+
+    <section aria-labelledby="roster-heading">
+      <div class="summary">
+        <h2 id="roster-heading">Class roster</h2>
+        <span class="student-count" id="studentCount"></span>
+      </div>
+      <div class="toolbar">
+        <input class="search" id="searchInput" type="search" placeholder="Search by name, section, or subject..." aria-label="Search classmates">
+        <button id="addButton" type="button">+ Add classmate</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Name</th>
+              <th scope="col">Section</th>
+              <th scope="col">Favorite subject</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="classmatesBody"></tbody>
+        </table>
+        <div class="empty" id="emptyMessage" hidden>No classmates found. Try another search or add one.</div>
+      </div>
+    </section>
+
+    <footer>Sample names are fictional. Add your own classmates to personalize the roster.</footer>
+  </main>
+
+  <dialog id="classmateDialog">
+    <form class="form-card" id="classmateForm">
+      <h2>Add a classmate</h2>
+      <div class="form-grid">
+        <label>
+          Name
+          <input id="nameInput" name="name" maxlength="60" required autocomplete="off">
+        </label>
+        <label>
+          Section
+          <input id="sectionInput" name="section" maxlength="40" required autocomplete="off">
+        </label>
+        <label>
+          Favorite subject
+          <input id="subjectInput" name="subject" maxlength="40" required autocomplete="off">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="cancel-button" id="cancelButton" type="button">Cancel</button>
+        <button type="submit">Add to roster</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const storageKey = "classmates-directory-v1";
+    const sampleClassmates = [
+      { name: "Christof Scoriano", section: "Cooper", subject: "EAP" },
+      { name: "Kiane Carlo Bauto", section: "Cooper", subject: "English" },
+      { name: "Lance Kherwin", section: "Cooper", subject: "P.E" },
+      { name: "Vince Zyvon", section: "Cooper", subject: "Entrepreneurship" },
+      { name: "Kenneth Calma", section: "Cooper", subject: "History" }
+    ];
+
+    const body = document.getElementById("classmatesBody");
+    const searchInput = document.getElementById("searchInput");
+    const dialog = document.getElementById("classmateDialog");
+    const form = document.getElementById("classmateForm");
+    let classmates = loadClassmates();
+
+    function loadClassmates() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved === null) return sampleClassmates.slice();
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) throw new Error("Saved class roster is not a list.");
+        return parsed.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          typeof item.section === "string" &&
+          typeof item.subject === "string"
+        );
+      } catch (error) {
+        console.error("Could not read the saved class roster.", error);
+        return sampleClassmates.slice();
+      }
+    }
+
+    function saveClassmates() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(classmates));
+      } catch (error) {
+        console.error("Could not save the class roster.", error);
+        alert("Your browser could not save the roster. The change is visible for this session only.");
+      }
+    }
+
+    function makeCell(text) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      return cell;
+    }
+
+    function renderClassmates() {
+      const query = searchInput.value.trim().toLowerCase();
+      const visibleClassmates = classmates.filter(classmate =>
+        [classmate.name, classmate.section, classmate.subject]
+          .some(value => value.toLowerCase().includes(query))
+      );
+
+      body.textContent = "";
+      visibleClassmates.forEach(classmate => {
+        const index = classmates.indexOf(classmate);
+        const row = document.createElement("tr");
+        row.appendChild(makeCell(String(index + 1)));
+
+        const nameCell = document.createElement("td");
+        const student = document.createElement("div");
+        student.className = "student";
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.textContent = classmate.name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(part => part.charAt(0).toUpperCase())
+          .join("");
+        const name = document.createElement("span");
+        name.textContent = classmate.name;
+        student.append(avatar, name);
+        nameCell.appendChild(student);
+        row.appendChild(nameCell);
+
+        const sectionCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = classmate.section;
+        sectionCell.appendChild(badge);
+        row.append(sectionCell, makeCell(classmate.subject));
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "Remove";
+        deleteButton.setAttribute("aria-label", "Remove " + classmate.name);
+        deleteButton.addEventListener("click", () => {
+          classmates.splice(index, 1);
+          saveClassmates();
+          renderClassmates();
+        });
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+        body.appendChild(row);
+      });
+
+      document.getElementById("studentCount").textContent =
+        classmates.length + (classmates.length === 1 ? " classmate" : " classmates");
+      document.getElementById("emptyMessage").hidden = visibleClassmates.length > 0;
+    }
+
+    document.getElementById("addButton").addEventListener("click", () => {
+      form.reset();
+      dialog.showModal();
+      document.getElementById("nameInput").focus();
+    });
+
+    document.getElementById("cancelButton").addEventListener("click", () => dialog.close());
+    searchInput.addEventListener("input", renderClassmates);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const newClassmate = {
+        name: document.getElementById("nameInput").value.trim(),
+        section: document.getElementById("sectionInput").value.trim(),
+        subject: document.getElementById("subjectInput").value.trim()
+      };
+      if (!newClassmate.name || !newClassmate.section || !newClassmate.subject) return;
+      classmates.push(newClassmate);
+      saveClassmates();
+      dialog.close();
+      searchInput.value = "";
+      renderClassmates();
+    });
+
+    renderClassmates();
+  </script>
+</body>
+</html>
