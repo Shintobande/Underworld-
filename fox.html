@@ -1,0 +1,174 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Fall</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 230, 166, 0.75), transparent 25%),
+        linear-gradient(to bottom, #e8c487 0%, #c96f3d 52%, #693c2b 100%);
+    }
+
+    .fall-message {
+      position: absolute;
+      z-index: 5;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      margin: 0;
+      color: #fff8dc;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      text-align: center;
+      text-shadow: 0 5px 0 #8f3d24, 0 12px 24px rgba(69, 35, 23, 0.35);
+    }
+
+    .fox {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 5%;
+      width: min(52vw, 430px);
+      transform: translateX(-50%);
+      filter: drop-shadow(0 18px 12px rgba(62, 38, 28, 0.35));
+      animation: fox-breathe 3s ease-in-out infinite;
+    }
+
+    .ground {
+      position: absolute;
+      z-index: 2;
+      bottom: -18%;
+      left: -10%;
+      width: 120%;
+      height: 38%;
+      border-radius: 50% 50% 0 0;
+      background: #8c4a2d;
+      box-shadow: inset 0 20px 30px rgba(94, 48, 29, 0.25);
+    }
+
+    .leaf {
+      position: fixed;
+      z-index: 1;
+      top: -15vh;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      filter: drop-shadow(0 3px 2px rgba(74, 39, 21, 0.25));
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -12vh, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--drift), 55vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift) * -0.5), 112vh, 0) rotate(360deg);
+      }
+    }
+
+    @keyframes fox-breathe {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    @media (max-width: 600px) {
+      .fall-message {
+        top: 12%;
+      }
+
+      .fox {
+        width: 70vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .leaf,
+      .fox {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="fall-message">Happy Fall!</h1>
+
+  <div class="ground"></div>
+
+  <svg class="fox" viewBox="0 0 500 430" role="img" aria-label="A cheerful orange fox">
+    <!-- tail -->
+    <path d="M300 290 C405 255 442 330 400 380 C360 425 283 380 290 318Z" fill="#c95b24"/>
+    <path d="M398 380 C360 425 283 380 290 318 C320 354 355 368 398 380Z" fill="#fff2d3"/>
+
+    <!-- body -->
+    <ellipse cx="245" cy="305" rx="105" ry="105" fill="#df6828"/>
+    <path d="M180 302 Q245 350 310 302 Q300 390 245 405 Q190 390 180 302Z" fill="#fff1d2"/>
+
+    <!-- head -->
+    <path d="M145 105 L152 210 Q245 260 338 210 L345 105 L275 150 L215 150Z" fill="#df6828"/>
+    <path d="M145 105 L205 164 L155 220Z" fill="#b94a1e"/>
+    <path d="M345 105 L285 164 L335 220Z" fill="#b94a1e"/>
+    <path d="M180 125 L215 150 L175 195Z" fill="#171718"/>
+    <path d="M310 125 L275 150 L315 195Z" fill="#171718"/>
+    <path d="M155 220 Q245 292 335 220 Q300 275 245 280 Q190 275 155 220Z" fill="#fff1d2"/>
+
+    <!-- eyes -->
+    <ellipse cx="205" cy="205" rx="10" ry="14" fill="#322219"/>
+    <ellipse cx="285" cy="205" rx="10" ry="14" fill="#322219"/>
+    <circle cx="208" cy="201" r="3" fill="#fff"/>
+    <circle cx="288" cy="201" r="3" fill="#fff"/>
+
+    <!-- nose and smile -->
+    <path d="M225 246 Q245 233 265 246 Q245 268 225 246Z" fill="#24201f"/>
+    <path d="M245 260 Q235 274 220 268" fill="none" stroke="#24201f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M245 260 Q255 274 270 268" fill="none" stroke="#24201f" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- paws -->
+    <ellipse cx="195" cy="385" rx="38" ry="28" fill="#b94a1e"/>
+    <ellipse cx="295" cy="385" rx="38" ry="28" fill="#b94a1e"/>
+  </svg>
+
+  <script>
+    const leafShapes = ["🍂", "🍁", "🍃"];
+    const leafColors = ["#c84c24", "#e18a24", "#ad6d20", "#d4a62a"];
+    const leafCount = 24 + Math.floor(Math.random() * 17);
+
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement("span");
+      leaf.className = "leaf";
+      leaf.textContent = leafShapes[Math.floor(Math.random() * leafShapes.length)];
+
+      const size = 22 + Math.random() * 30;
+      const left = Math.random() * 100;
+      const duration = 7 + Math.random() * 8;
+      const delay = -Math.random() * duration;
+      const drift = (Math.random() * 180 - 90).toFixed(0) + "px";
+
+      leaf.style.left = left + "vw";
+      leaf.style.fontSize = size + "px";
+      leaf.style.color = leafColors[Math.floor(Math.random() * leafColors.length)];
+      leaf.style.animationDuration = duration + "s";
+      leaf.style.animationDelay = delay + "s";
+      leaf.style.setProperty("--drift", drift);
+
+      document.body.appendChild(leaf);
+    }
+  </script>
+</body>
+</html>
